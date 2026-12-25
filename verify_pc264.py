@@ -23,8 +23,10 @@ What is verified:
   [Suite 3] Exact rational verification of the two-transcript public-coin protocol
             attaining gamma_*(d) = 2 - 2*(d + k*(k+1)) / (d*(2*k + 1)) (k = isqrt(d))
             with zero slack for all 2 <= d <= 25, exact vertex optimality of the
-            commuting-block functional on {0,1}^d, and strict single-bit dominance
-            1/5 < 1/2 < 2/3 = gamma_*(2).
+            commuting-block functional on {0,1}^d, strict single-bit dominance
+            1/5 < 1/2 < 2 - sqrt(2) < 2/3 = gamma_*(2), and the exact square vs.
+            non-square identity d*(2*k+1)^2 - (d + k*(k+1))^2 = (d - k^2)*((k+1)^2 - d)
+            comparing gamma_*(d) against 2 - 2/sqrt(d).
   [Suite 4] Pure-stdlib 2x2 complex non-commuting PSD operator tests of the sharp
             single-bit inequality
                 3 ||A - S||_1 + 3 ||B - S||_1 + 4 ||sqrt(A) sqrt(B)||_1
@@ -344,7 +346,7 @@ def suite2_one_copy_certificate_and_negative_controls():
     assert eig_L_coCP == -19 < 0 and eig_M_coCP == -1 < 0
 
     # Negative Control B: Q = N (omitting Z = S H S, i.e. setting a_zero = (0,0,0))
-    # fails BOTH J - N >= 0 (on H_1, eps=+1) AND J + N >= 0 (on H_1, eps=-1)!
+    # fails BOTH J - N >= 0 (on H_1, eps=+1) AND J + N >= 0 (on H_1, eps=-1).
     k_minus_noZ = [[a_minus[i] * a_minus[j] / 53 for j in range(3)] for i in range(3)]
     X0 = [[(k_plus[i][j] + k_minus_noZ[i][j]) / 2 for j in range(3)] for i in range(3)]
     Y0 = [[(k_plus[i][j] - k_minus_noZ[i][j]) / 2 for j in range(3)] for i in range(3)]
@@ -398,12 +400,32 @@ def suite3_sharp_secrecy_floor_and_protocol():
     print("[Suite 3] Exact rational 2-transcript optimality & commuting-vertex checks (2 <= d <= 25)...")
     gamma_2 = Fraction(2) - Fraction(2 * (2 + 1 * 2), 2 * 3)
     assert gamma_2 == Fraction(2, 3)
+    # Exact algebraic verification of 1/5 < 1/2 < 2 - sqrt(2) < 2/3 = gamma_*(2):
+    # 1/2 < 2 - sqrt(2) <=> sqrt(2) < 3/2 <=> 2 < 9/4;
+    # 2 - sqrt(2) < 2/3 <=> 4/3 < sqrt(2) <=> 16/9 < 2.
     assert Fraction(1, 5) < Fraction(1, 2) < gamma_2
+    assert Fraction(2) < Fraction(9, 4) and Fraction(16, 9) < Fraction(2)
+    prior_bit_floor = 2.0 - math.sqrt(2.0)
+    assert 0.5 < prior_bit_floor < float(gamma_2)
 
     for d in range(2, 26):
         k = math.isqrt(d)
         assert k * k <= d < (k + 1) * (k + 1)
         gamma_star = Fraction(2) - Fraction(2 * (d + k * (k + 1)), d * (2 * k + 1))
+
+        # Exact square vs. non-square comparison against 2 - 2/sqrt(d)
+        # (Gao, doi:10.5281/zenodo.24663540; Blakaj et al., arXiv:2611.37775v2, Eq. (79)):
+        # gamma_*(d) >= 2 - 2/sqrt(d) <=> (d + k*(k+1))^2 <= d*(2*k + 1)^2,
+        # with exact difference (d - k^2)*((k + 1)^2 - d).
+        sq_gap = d * (2 * k + 1) ** 2 - (d + k * (k + 1)) ** 2
+        assert sq_gap == (d - k * k) * ((k + 1) ** 2 - d)
+        if d == k * k:
+            assert sq_gap == 0 and gamma_star == Fraction(2) - Fraction(2, k)
+        else:
+            assert sq_gap > 0
+        # For every d >= 3, 2 - 2/sqrt(d) > 2/3 strictly (since 2/sqrt(d) < 4/3 <=> 9 < 4*d):
+        if d >= 3:
+            assert 4 * d > 9
 
         # Two-transcript public-coin protocol parameters
         x0 = Fraction(d, k * k)
@@ -437,7 +459,8 @@ def suite3_sharp_secrecy_floor_and_protocol():
 
     print(
         "  PASS: Exact zero-slack attainment E_d = gamma_*(d) for all 2 <= d <= 25 "
-        "(d=2 -> 2/3, d=3 -> 8/9, d=4 -> 1, d=5 -> 28/25, d=8 -> 13/10, d=10 -> 48/35)."
+        "(d=2: 2-sqrt(2)~0.5858 < 2/3; d=3: 8/9 > 2-2/sqrt(3)~0.8453; d=4: 1 == 2-2/sqrt(4); "
+        "d=5: 28/25; d=8: 13/10; d=10: 48/35)."
     )
 
 

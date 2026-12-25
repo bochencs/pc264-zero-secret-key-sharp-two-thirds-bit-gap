@@ -1,12 +1,12 @@
 === Lean toolchain ===
 Lean (version 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 === Submission byte-size & official pre-screen scan ===
-Static pre-screen PASS (212145 bytes; 0 sorry, 0 native_decide, 0 custom axioms, 0 forbidden directives).
+Static pre-screen PASS (212887 bytes; 0 sorry, 0 native_decide, 0 custom axioms, 0 forbidden directives).
 === Building Solution (-DwarningAsError=true) ===
 info: mathlib: remote URL changed
   old: https://github.com/leanprover-community/mathlib4.git
   new: https://github.com/leanprover-community/mathlib4
-⚠ [3710/3711] Built Solution (12s)
+⚠ [3710/3711] Built Solution (24s)
 warning: Solution.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Solution.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -25,7 +25,7 @@ Build completed successfully (3711 jobs).
 WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building Challenge
-⚠ [9047/9048] Built Challenge (15s)
+⚠ [9047/9048] Built Challenge (17s)
 warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Challenge.lean:62:8: declaration uses `sorry`
 Build completed successfully (9048 jobs).

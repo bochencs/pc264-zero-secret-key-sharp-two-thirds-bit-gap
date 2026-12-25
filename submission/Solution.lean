@@ -138,8 +138,9 @@ def rawWerner8in10 : Operator (Fin 10 × Fin 10) :=
     else 0
 
 /-- Normalized density operator `ρ_* = (47 I₈ - 6 SWAP₈) / 2960` (Faisal, `arXiv:2611.34921v2`,
-Theorem 2(b) and Section VI, whose zero distillable secret key and `1/2` finite-transcript floor
-were established in Proposition 6 there) embedded on `ℂ¹⁰ ⊗ ℂ¹⁰`. -/
+Theorem 2(b), Proposition 6, and Section VI; with earlier one-bit unhalved trace-norm floor
+`2 - √2 ≈ 0.586` following from Gao, `doi:10.5281/zenodo.24663540`, and Blakaj et al.,
+`arXiv:2611.37775v2`, Eq. (79)) embedded on `ℂ¹⁰ ⊗ ℂ¹⁰`. -/
 noncomputable def rhoStar : Operator (Fin 10 × Fin 10) :=
   ((1 : ℂ) / 2960) • rawWerner8in10
 
@@ -2320,8 +2321,8 @@ private lemma crossed_coherence_regularized_step {α : Type*} [Fintype α] [Deci
     le_trans (hH01e.posSemidef.re_dotProduct_nonneg u) hH01e_u
   exact le_trans hswap (mul_le_mul hH01e_u hH10e_u h10_nn h01_rhs_nn)
 
-/-- **Sharp `n`-Copy Crossed-Coherence Theorem** (Faisal, `arXiv:2611.34921v2`; Blakaj et al.,
-`arXiv:2611.37775`, Theorem 3.1):
+/-- **Sharp `n`-Copy Crossed-Coherence Theorem** (Gao, `doi:10.5281/zenodo.24663540`, Lemma 3;
+Blakaj et al., `arXiv:2611.37775v2`, Theorem 5.1):
 Given a 1-copy certified representation `(KA, KB, Q)` of `c • ρ` (`c > 0`, `ρ ≥ 0`, `ρᵀ = ρ`),
 for every `n : ℕ` and all positive semidefinite `X₀, X₁` and `Y₀, Y₁` on `CopyBasis n Out`,
 `‖√(X₀ ⊗ Y₀) ρ^{⊗ n} √(X₁ ⊗ Y₁)‖₁ ≤ √(Re(tr(ρ^{⊗ n}(X₀ ⊗ Y₁))) · Re(tr(ρ^{⊗ n}(X₁ ⊗ Y₀))))`. -/

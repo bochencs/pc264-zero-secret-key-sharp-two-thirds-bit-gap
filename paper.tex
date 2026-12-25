@@ -33,20 +33,20 @@
 \newcommand{\SWAP}{\mathrm{SWAP}}
 
 \title{\textbf{Entangled States with Zero Distillable Secret Key and the Sharp $\frac{2}{3}$ Single-Bit Finite-Transcript Secrecy Floor}}
-\author{}
+\author{Bo Chen \\ \small University of Hong Kong}
 \date{}
 
 \begin{document}
 \setlength{\emergencystretch}{1.5em}
 \maketitle
-\vspace{-2em}
+\vspace{-1.2em}
 
 \begin{abstract}
-The existence of bipartite entangled states with zero distillable secret key — and in particular zero distillable secret key for the $d = 8$ negative-partial-transpose (NPT) Werner state $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$ via an explicit rational one-copy certificate with single-bit finite-transcript trace-norm floor $\frac{1}{2}$ (improving OpenAI's 2026 PPT bound of $\frac{1}{5}$) — was already publicly established by Faisal (\texttt{arXiv:2611.34921v2}, Theorem~2(b), Proposition~6, and Section~VI; see also Blakaj et al., \texttt{arXiv:2611.37775}). Building on Faisal's rational certificate, the new contributions of this work are: (i)~a complete machine-checked Lean~4.35.0 + Mathlib proof of the official ten-dimensional benchmark target \texttt{exists\_entangled\_uniform\_bit\_gap}, and (ii)~determination of the exact optimal single-bit finite-transcript constant $\gamma_*(2) = \frac{2}{3}$ together with its matching two-transcript protocol. Specifically, for arbitrary (non-commuting) finite-dimensional positive semidefinite operators $A, B, S \succeq 0$, we establish the sharp three-operator Schatten-$1$ inequality
+The existence of bipartite entangled states with zero distillable secret key — and in particular zero distillable secret key for the $d = 8$ negative-partial-transpose (NPT) Werner state $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$ via an explicit rational one-copy certificate — was publicly established by Faisal (\texttt{arXiv:2611.34921v2}, Theorem~2(b), Proposition~6, and Section~VI, obtaining a single-bit trace-norm floor of $\frac{1}{2}$ after OpenAI's 2026 PPT bound of $\frac{1}{5}$). Moreover, via the crossed-coherence inequality for states with this type of certificate, Gao (Zenodo, \texttt{doi:10.5281/zenodo.24663540}, 29~Nov~2026) bounds the root fidelity of the classical key output to an ideal $m$-valued key by $1/\sqrt{m}$, which by $D \ge 1 - F$ yields an unhalved trace-norm error of at least $2 - 2/\sqrt{m}$ (i.e., $2 - \sqrt{2} \approx 0.586$ for one bit), and Blakaj et al.\ (\texttt{arXiv:2611.37775v2}, 21~Dec~2026, Eq.~(79)) state the same bound explicitly. Building on Faisal's rational certificate and the crossed-coherence bound of Gao and Blakaj et al., the new contributions of this work are: (i)~a complete machine-checked Lean~4.35.0 + Mathlib proof of the official ten-dimensional benchmark target \texttt{exists\_entangled\_uniform\_bit\_gap}, (ii)~determination of the exact optimal single-bit finite-transcript constant $\gamma_*(2) = \frac{2}{3} \approx 0.667$ together with its matching two-transcript protocol (improving the one-bit baseline from $2 - \sqrt{2} \approx 0.586$ to $\frac{2}{3}$), and (iii)~for non-square key sizes $d \ge 3$, a sharper commuting-block lower bound $\mathcal{E}_d \ge \gamma_*(d) > 2 - 2/\sqrt{d}$ and matching two-transcript protocol attaining $\gamma_*(d)$. Specifically, for arbitrary (non-commuting) finite-dimensional positive semidefinite operators $A, B, S \succeq 0$, we prove the sharp three-operator Schatten-$1$ inequality
 \[
-  3\|A - S\|_1 + 3\|B - S\|_1 + 4\|\sqrt{A}\sqrt{B}\|_1 \ge \tr A + \tr B + 2\tr S.
+  3\|A - S\|_1 + 3\|B - S\|_1 + 4\|\sqrt{A}\sqrt{B}\|_1 \ge \tr A + \tr B + 2\tr S,
 \]
-Coupling this inequality with the $n$-copy crossed-coherence bound for states admitting a one-copy certified representation $(K_A, K_B, Q)$ proves that every certified zero-key state satisfies the uniform all-copy single-bit trace-norm floor $\mathcal{E}_2(W; X, Y, \sigma) \ge \gamma_*(2) = \frac{2}{3}$ (halved trace distance at least $\frac{1}{3}$) across all copy counts $n \ge 1$, all purifications $W W^\dagger = \rho^{\otimes n}$, all finite transcript lengths $m$, and all positive semidefinite reference blocks $\sigma_t \succeq 0$, strictly improving the prior $\frac{1}{2}$ floor~\cite[Proposition~6]{Faisal26}. More generally, for $d$-ary key extraction ($d \ge 2$, $k = \lfloor \sqrt{d} \rfloor$), we construct an explicit two-transcript ($m = 2$) public-coin protocol achieving $\mathcal{E}_d(W; X, Y, \sigma) = \gamma_*(d) := 2 - \frac{2(d + k(k + 1))}{d(2k + 1)}$ with zero slack on every normalized bipartite state $\rho_{AB}$ (proving unconditional optimality of $\gamma_*(2) = \frac{2}{3}$), and prove the matching lower bound $\mathcal{E}_d \ge \gamma_*(d)$ for all $d \ge 2$ on commuting per-transcript blocks (as well as the unconditional non-commuting floor $\mathcal{E}_d \ge \frac{2}{3}$). Finally, embedding Faisal's state $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$ and rational one-copy certificate into $\C^{10} \otimes \C^{10}$ (together with non-Werner convex mixtures $\tau_\lambda = \lambda \rho_* + (1 - \lambda)\ketbra{0,1}{0,1}$), we give an explicit $4$-term $\C[S_3]$ Sum-of-Squares and $3 \times 3$ rational $\mathrm{LDL}^\top$ factorization and verify the full theorem chain in Lean~4.35.0 without \texttt{sorry} or custom axioms.
+and couple it with the $n$-copy crossed-coherence bound~\cite{Gao26,BHPTW26} to prove that every certified zero-key state satisfies $\mathcal{E}_2(W; X, Y, \sigma) \ge \gamma_*(2) = \frac{2}{3}$ across all copy counts $n \ge 1$, all purifications $W W^\dagger = \rho^{\otimes n}$, all finite transcript lengths $m$, and all non-commuting $\sigma_t \succeq 0$, strictly improving $2 - \sqrt{2} \approx 0.586$~\cite{Gao26,BHPTW26}. For $d$-ary key extraction ($d \ge 2$, $k = \lfloor \sqrt{d} \rfloor$), we construct an explicit two-transcript ($m = 2$) public-coin protocol achieving $\mathcal{E}_d(W; X, Y, \sigma) = \gamma_*(d) := 2 - \frac{2(d + k(k + 1))}{d(2k + 1)}$ on every bipartite state $\rho_{AB}$ (proving unconditional optimality of $\gamma_*(2) = \frac{2}{3}$) and prove $\mathcal{E}_d \ge \gamma_*(d)$ on commuting per-transcript blocks; when $d = k^2$ is a perfect square, $\gamma_*(d) = 2 - 2/\sqrt{d}$ already holds without the commuting assumption by~\cite{Gao26,BHPTW26} (and pairwise averaging of $d = 2$ gives only $\mathcal{E}_d \ge \frac{2}{3} < 2 - 2/\sqrt{d}$ for $d \ge 3$), so the new general-$d$ claims are the commuting lower bound and protocol value for non-square $d$. Finally, embedding Faisal's state $\rho_8$ and rational certificate into $\C^{10} \otimes \C^{10}$ (together with non-Werner convex mixtures $\tau_\lambda = \lambda \rho_* + (1 - \lambda)\ketbra{0,1}{0,1}$), we give an explicit $4$-term $\C[S_3]$ Sum-of-Squares and $3 \times 3$ rational $\mathrm{LDL}^\top$ factorization and verify the full theorem chain in Lean~4.35.0 without \texttt{sorry} or custom axioms.
 \end{abstract}
 
 \section{Introduction and Comparison with Prior Art}
@@ -75,17 +75,18 @@ For single-bit key extraction ($d = 2$), the uniform gap predicate $\mathrm{Fini
 
 \subsection{Context and Summary of Contributions}
 
-Three recent works in late 2026 resolved the existence of entangled states with zero distillable secret key from complementary directions:
+Four recent works in late 2026 resolved the existence of entangled states with zero distillable secret key and established progressively sharper finite-copy key-distillation converses:
 \begin{itemize}
   \item OpenAI~\cite{OpenAI26} constructed a diagonal-unitary-invariant PPT state on $\C^{10} \otimes \C^{10}$ whose entanglement is proved via the range criterion on a degree-$20$ algebraic curve pencil using $S_{20}$ Galois reductions modulo primes, establishing the single-bit finite-transcript lower bound $\mathcal{E}_2 \ge \frac{1}{5} = 0.20$.
   \item Faisal~\cite{Faisal26} proved that negative-partial-transpose (NPT) bound entangled Werner states with zero distillable secret key exist in every local dimension $d_{\mathrm{loc}} \ge 3$, explicitly introduced in~\cite[Theorem~2(b) and Section~VI]{Faisal26} the $d = 8$ NPT Werner state $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$ together with its rational one-copy certificate (coefficients $\frac{2331}{2173}$, $-\frac{3000}{2173}$, and $\frac{11573}{4346}$), and established in~\cite[Proposition~6]{Faisal26} the finite-transcript single-bit lower bound $\mathcal{E}_2 \ge \frac{1}{2} = 0.50$.
-  \item Blakaj, Horodecki, Poszwa, Theurer, and Winczewski~\cite{BHPTW26} constructed NPT Werner states with zero distillable secret key and zero regularized relative entropy of secrecy ($E_{R,\mathcal{S}}^\infty = 0$) via an $n$-copy crossed-coherence inequality, bounding private-state $\gamma$-test success by $1/d$.
+  \item Gao~\cite{Gao26} established a sharp $1/m$ private-state test bound for compatible NPT certificates via a crossed-coherence inequality and operator geometric mean~\cite[Lemma~3]{Gao26}, proving in~\cite[Sections~3--4]{Gao26} that the classical-key output has root fidelity at most $1/\sqrt{m}$ to an ideal $m$-valued key; by $D = \frac{1}{2}\|\cdot\|_1 \ge 1 - F$, this yields an unhalved trace-norm error of at least $2 - 2/\sqrt{m}$, i.e., $2 - \sqrt{2} \approx 0.586$ for one bit ($m = 2$).
+  \item Blakaj, Horodecki, Poszwa, Theurer, and Winczewski~\cite{BHPTW26} studied the closed convex certified zero-key family $\mathcal{Z}_{\mathrm{cert}}$ and the relative entropy of secrecy, proved a finite-block four-operator crossed-coherence inequality~\cite[Theorem~5.1]{BHPTW26} and $1/d$ private-state test bound~\cite[Theorem~5.2]{BHPTW26}, and stated explicitly in~\cite[Eq.~(79)]{BHPTW26} the classical-key trace-distance lower bound $\frac{1}{2}\|\vartheta - \kappa_d \otimes \theta_E\|_1 \ge 1 - 1/\sqrt{d}$ (unhalved trace-norm error $\ge 2 - 2/\sqrt{d}$, i.e., $2 - \sqrt{2} \approx 0.586$ for $d = 2$).
 \end{itemize}
 
-Because the negative answer to the zero-key problem and zero distillable secret key for $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$ were already publicly established in~\cite[Theorem~2(b), Proposition~6, Section~VI]{Faisal26}, the new contributions of this paper are the \emph{exact optimal single-bit finite-transcript constant $\frac{2}{3}$} (with its matching $m = 2$ protocol, improving $\frac{1}{2}$) and the \emph{complete machine-checked Lean~4.35.0 proof} of the official ten-dimensional benchmark target:
+Because the negative answer to the zero-key problem, zero distillable secret key for $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$~\cite[Theorem~2(b), Proposition~6, Section~VI]{Faisal26}, and the $2 - 2/\sqrt{d}$ classical-key trace-norm bound~\cite{Gao26,BHPTW26} ($2 - \sqrt{2} \approx 0.586$ for one bit) were already public, the new contributions of this paper are:
 \begin{enumerate}
-  \item \textbf{Sharp non-commuting single-bit floor $\gamma_*(2) = \frac{2}{3}$ (Theorem~\ref{thm:bit-floor}):} We prove the sharp non-commuting three-operator trace-norm inequality (Lemma~\ref{lem:three-op}) and combine it with the one-copy-to-$n$-copy crossed-coherence bound (Theorem~\ref{thm:crossed}) to prove $\mathcal{E}_2(W; X, Y, \sigma) \ge \frac{2}{3}$ (and $\mathcal{E}_d(W; X, Y, \sigma) \ge \frac{2}{3}$ for all $d \ge 2$) without any commutation assumption on $\sigma_t$, improving~\cite[Proposition~6]{Faisal26}.
-  \item \textbf{Exact general-$d$ two-transcript public-coin protocol and commuting sharpness (Theorem~\ref{thm:general-d}):} Defining $\gamma_*(d) := 2 - \frac{2(d + k(k + 1))}{d(2k + 1)}$ ($k = \lfloor \sqrt{d} \rfloor$), we construct an explicit $m = 2$ public-coin protocol attaining $\mathcal{E}_d = \gamma_*(d)$ with zero slack on \emph{every} normalized state $\rho_{AB}$ and every $d \ge 2$ (proving that $\frac{2}{3}$ cannot be improved on any state at $d = 2$), and prove the matching general-$d$ lower bound $\mathcal{E}_d \ge \gamma_*(d)$ for arbitrary commuting per-transcript blocks.
+  \item \textbf{Sharp non-commuting single-bit floor $\gamma_*(2) = \frac{2}{3}$ (Theorem~\ref{thm:bit-floor}):} We prove the sharp non-commuting three-operator trace-norm inequality (Lemma~\ref{lem:three-op}) and combine it with the one-copy-to-$n$-copy crossed-coherence bound of Gao~\cite[Lemma~3]{Gao26} and Blakaj et al.~\cite[Theorem~5.1]{BHPTW26} (Theorem~\ref{thm:crossed}) to prove $\mathcal{E}_2(W; X, Y, \sigma) \ge \frac{2}{3}$ without any commutation assumption on $\sigma_t$, improving the one-bit baseline from $2 - \sqrt{2} \approx 0.586$~\cite{Gao26,BHPTW26} to the tight value $\frac{2}{3} \approx 0.667$ (gain $\sqrt{2} - \frac{4}{3} \approx 0.0809$). \emph{(For $d \ge 3$, pairwise averaging of $d = 2$ gives only $\mathcal{E}_d \ge \frac{2}{3}$, which is weaker than $2 - 2/\sqrt{d}$~\cite{Gao26,BHPTW26} — e.g., $2 - 2/\sqrt{3} \approx 0.845$ at $d = 3$ and $1$ at $d = 4$ — and is not an improvement.)}
+  \item \textbf{Two-transcript public-coin protocol and commuting lower bound for non-square $d$ (Theorem~\ref{thm:general-d}):} Defining $\gamma_*(d) := 2 - \frac{2(d + k(k + 1))}{d(2k + 1)}$ ($k = \lfloor \sqrt{d} \rfloor$), we construct an explicit $m = 2$ public-coin protocol attaining $\mathcal{E}_d = \gamma_*(d)$ with zero slack on \emph{every} normalized state $\rho_{AB}$ and every $d \ge 2$ (proving that $\frac{2}{3}$ cannot be improved on any state at $d = 2$), and prove $\mathcal{E}_d \ge \gamma_*(d)$ for commuting per-transcript blocks. When $d = k^2$ is a perfect square, $\gamma_*(d) = 2 - 2/\sqrt{d}$ coincides with~\cite{Gao26,BHPTW26}, so $\mathcal{E}_d \ge \gamma_*(d)$ already holds there without the commuting assumption; the new general-$d$ ($d \ge 3$) results are the sharper commuting lower bound $\mathcal{E}_d \ge \gamma_*(d) > 2 - 2/\sqrt{d}$ and the matching two-transcript protocol value $\gamma_*(d)$ for \emph{non-square} $d$.
   \item \textbf{Explicit rational SOS presentation of Faisal's certificate in $\C^{10} \otimes \C^{10}$ and Lean~4.35.0 verification (Theorem~\ref{thm:main-dim10}):} Embedding Faisal's state $\rho_8 = (47 I_8 \otimes I_8 - 6\,\SWAP_8)/2960$~\cite[Theorem~2(b)]{Faisal26} into $\C^{10} \otimes \C^{10}$ yields $\rho_*$ (along with continuous non-Werner mixtures $\tau_\lambda = \lambda \rho_* + (1 - \lambda)\ketbra{0,1}{0,1}$, $\lambda \in (0, 1]$) with Peres--Horodecki witness $\bra{u_8}\tau_\lambda^{\Gamma_B}\ket{u_8} = -\frac{\lambda}{370} < 0$~\cite{Peres96,Werner89}; for Faisal's rational one-copy certificate~\cite[Section~VI]{Faisal26}, we exhibit explicit $4$-term $\C[S_3]$ Sums of Squares and $3 \times 3$ rational $\mathrm{LDL}^\top$ factorizations that allow direct polynomial-identity verification inside the Lean~4.35.0 kernel.
 \end{enumerate}
 
@@ -93,17 +94,18 @@ Because the negative answer to the zero-key problem and zero distillable secret 
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}cc>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
 \toprule
-Work & State in $\C^{10} \otimes \C^{10}$ & Entanglement Proof & $\mathcal{E}_2$ Floor & Sharp? & Verification \\
+Work & State Class & Entanglement Proof & $\mathcal{E}_2$ Floor & Sharp ($d=2$)? & Verification \\
 \midrule
-OpenAI (2026)~\cite{OpenAI26} & Diagonal-invariant PPT ($d_{\mathrm{loc}} = 10$) & Degree-$20$ pencil + $S_{20}$ Galois mod $p$ & $\dfrac{1}{5}$ & No & Analytical + CAS \\
-Faisal (2026)~\cite{Faisal26} & NPT Werner ($d_{\mathrm{loc}} \ge 3$; rational $\rho_8$ \& cert.\ in Sec.~VI) & Peres--Horodecki NPT witness & $\dfrac{1}{2}$ & No & Analytical \\
-Blakaj et al.~\cite{BHPTW26} & NPT Werner ($d_{\mathrm{loc}} \ge 4$; direct $d_{\mathrm{loc}} \ge 8$) & Peres--Horodecki NPT witness & $\gamma$-test $\le \frac{1}{d}$ & --- & Analytical \\
-\textbf{This work} & Faisal's $\rho_8$ embedded in $d_{\mathrm{loc}} = 10$ ($\rho_*$) \& $\tau_\lambda$ & Rational NPT witness $-\frac{\lambda}{370} < 0$ & $\mathbf{\dfrac{2}{3}}$ & \textbf{Yes} ($m=2$) & \textbf{Lean 4.35.0} (\texttt{0 sorry}) + exact $\Q$ \\
+OpenAI (2026)~\cite{OpenAI26} & Diagonal-invariant PPT ($d_{\mathrm{loc}} = 10$) & Degree-$20$ pencil + $S_{20}$ Galois mod $p$ & $\dfrac{1}{5} = 0.20$ & No & Analytical + CAS \\
+Faisal (2026)~\cite{Faisal26} & NPT Werner ($d_{\mathrm{loc}} \ge 3$; rational $\rho_8$ \& cert.\ in Sec.~VI) & Peres--Horodecki NPT witness & $\dfrac{1}{2} = 0.50$ & No & Analytical \\
+Gao (2026)~\cite{Gao26} & NPT Werner ($d_{\mathrm{loc}} \in \{8,12,24\}$) \& certified class & Peres--Horodecki NPT witness & $2 - \sqrt{2} \approx 0.586$ & No (tight at $m = k^2$) & Analytical + exact $\Q$ \\
+Blakaj et al.~\cite{BHPTW26} & Certified family $\mathcal{Z}_{\mathrm{cert}}$ ($d_{\mathrm{loc}} \ge 8$ NPT, PPT) & Peres--Horodecki NPT witness & $2 - \sqrt{2} \approx 0.586$ (Eq.~(79)) & No (tight at $d = k^2$) & Analytical + exact $\mathbb{Z}$ \\
+\textbf{This work} & Faisal's $\rho_8$ embedded in $d_{\mathrm{loc}} = 10$ ($\rho_*$) \& $\tau_\lambda$ & Rational NPT witness $-\frac{\lambda}{370} < 0$ & $\mathbf{\dfrac{2}{3} \approx 0.667}$ & \textbf{Yes} ($m=2$) & \textbf{Lean 4.35.0} (\texttt{0 sorry}) + exact $\Q$ \\
 \bottomrule
 \end{tabular}
-\caption{Comparison of finite-transcript single-bit secrecy bounds and local-dimension-$10$ constructions.}
+\caption{Comparison of finite-transcript single-bit unhalved trace-norm secrecy bounds and dimension-$10$ constructions.}
 \label{tab:comparison}
 \end{table}
 
@@ -176,7 +178,7 @@ A symmetric positive semidefinite state $\rho \in \Op(\mathrm{Out} \times \mathr
 \end{enumerate}
 \end{definition}
 
-\begin{theorem}[$n$-copy crossed-coherence bound; cf.~\cite{BHPTW26}, Theorem~3.1]\label{thm:crossed}
+\begin{theorem}[$n$-copy crossed-coherence bound; Gao~\cite{Gao26}, Lemma~3; Blakaj et al.~\cite{BHPTW26}, Theorem~5.1]\label{thm:crossed}
 If $\rho \in \mathcal{Z}_{\mathrm{cert}}(\mathrm{Out}:\mathrm{Out})$ admits a one-copy certificate $(K_A, K_B, Q)$ with scale $c > 0$, then for every $n \in \N$ and all positive semidefinite local operators $X_0, X_1, Y_0, Y_1 \in \Op(\mathrm{Out}^n)$,
 \begin{equation}\label{eq:crossed}
   \left\| \sqrt{X_0 \otimes Y_0}\,\rho^{\otimes n}\,\sqrt{X_1 \otimes Y_1} \right\|_1 \le \sqrt{ \tr\big(\rho^{\otimes n}(X_0 \otimes Y_1)\big)\,\tr\big(\rho^{\otimes n}(X_1 \otimes Y_0)\big) }.
@@ -200,11 +202,11 @@ whence $\bigl(\begin{smallmatrix} H_{01,\varepsilon} & G_\varepsilon \\ G_\varep
 Letting $\varepsilon \downarrow 0$ gives $\|S_{00} R_n S_{11}\|_1^2 \le \tr(R_n D_{01})\tr(R_n D_{10})$; dividing by $c^{2n} > 0$ yields~\eqref{eq:crossed}.
 \end{proof}
 
-\begin{theorem}[Sharp $\frac{2}{3}$ single-bit secrecy floor and uniform $d$-ary floor]\label{thm:bit-floor}
+\begin{theorem}[Sharp $\frac{2}{3}$ single-bit secrecy floor]\label{thm:bit-floor}
 Let $\rho \in \mathcal{Z}_{\mathrm{cert}}(A:B)$. For every $n \ge 1$ and every purification $W \in \Op(A^n \times B^n)$ with $W W^\dagger = \rho^{\otimes n}$:
 \begin{enumerate}
-  \item $\mathrm{FiniteTranscriptBitGap}(W, \frac{2}{3})$ holds: $\mathcal{E}_2(W; X, Y, \sigma) \ge \frac{2}{3}$ for every normalized single-bit finite-transcript family $(X, Y, \sigma)$.
-  \item More generally, $\mathcal{E}_d(W; X, Y, \sigma) \ge \frac{2}{3}$ holds for every key alphabet size $d \ge 2$ and every normalized $d$-ary finite-transcript family $(X, Y, \sigma)$ (with arbitrary non-commuting $\sigma_t \succeq 0$).
+  \item $\mathrm{FiniteTranscriptBitGap}(W, \frac{2}{3})$ holds: $\mathcal{E}_2(W; X, Y, \sigma) \ge \frac{2}{3}$ for every normalized single-bit finite-transcript family $(X, Y, \sigma)$, strictly improving the prior $2 - \sqrt{2} \approx 0.586$ bound~\cite{Gao26,BHPTW26}.
+  \item Averaging the $d = 2$ estimate over pairs also gives $\mathcal{E}_d(W; X, Y, \sigma) \ge \frac{2}{3}$ for every $d \ge 2$, but for every $d \ge 3$ this $\frac{2}{3}$ constant is weaker than the unconditional non-commuting bound $\mathcal{E}_d \ge 2 - 2/\sqrt{d}$ of~\cite{Gao26,BHPTW26} ($2 - 2/\sqrt{3} \approx 0.845$ at $d = 3$ and $1$ at $d = 4$) and is therefore not an improvement for $d \ge 3$.
 \end{enumerate}
 \end{theorem}
 
@@ -218,21 +220,21 @@ Summing over $t = 0, \dots, m - 1$ gives $3\,\mathcal{E}_2(W; X, Y, \sigma) \ge 
 (2) For $d \ge 2$, set $S_t := \frac{1}{d}\sigma_t$ and $d_{t,ii} := \|\tau_{t,ii} - S_t\|_1$. Summing $3 d_{t,ii} + 3 d_{t,jj} + 2(p_{t,ij} + p_{t,ji}) \ge p_{t,ii} + p_{t,jj} + \frac{2}{d} s_t$ over all $d(d - 1)$ pairs $i \neq j$ and dividing by $2(d - 1)$ yields $3\sum_i d_{t,ii} + \frac{2}{d - 1}\sum_{i \neq j} p_{t,ij} \ge \sum_i p_{t,ii} + s_t$. Using $\frac{2}{d - 1} \le 2$, adding $\sum_{i \neq j} p_{t,ij}$ gives $3(\sum_i d_{t,ii} + \sum_{i \neq j} p_{t,ij}) \ge \sum_{i,j} p_{t,ij} + s_t$; summing over $t$ yields $\mathcal{E}_d \ge \frac{2}{3}$.
 \end{proof}
 
-\section{General-\texorpdfstring{$d$}{d} Two-Transcript Protocol and Commuting Sharpness}
+\section{General-\texorpdfstring{$d$}{d} Protocol and Commuting Bound for Non-Square \texorpdfstring{$d$}{d}}
 
-\begin{theorem}[Exact two-transcript public-coin achievability and commuting-block sharpness]\label{thm:general-d}
+\begin{theorem}[Two-transcript public-coin achievability and commuting-block lower bound]\label{thm:general-d}
 For every integer $d \ge 2$, let $k := \lfloor \sqrt{d} \rfloor \ge 1$ and define
 \begin{equation}\label{eq:gamma-d}
   \gamma_*(d) := 2 - \frac{2\big(d + k(k + 1)\big)}{d(2k + 1)}.
 \end{equation}
 \begin{enumerate}
   \item \textbf{Universal $m = 2$ upper bound:} For every bipartite density state $\rho \in \Op(A \times B)$ ($\rho \succeq 0$, $\tr\rho = 1$), every $n \ge 1$, and every purification $W \in \Op(A^n \times B^n)$ with $W W^\dagger = \rho^{\otimes n}$, there exists an explicit $m = 2$ public-coin protocol $(X, Y, \sigma)$ achieving $\mathcal{E}_d(W; X, Y, \sigma) = \gamma_*(d)$. At $d = 2$ ($k = 1$), $\mathcal{E}_2(W; X, Y, \sigma) = \frac{2}{3}$, so $\mathrm{FiniteTranscriptBitGap}(W, \gamma)$ fails for every $\gamma > \frac{2}{3}$ on every quantum state.
-  \item \textbf{Matching commuting-block lower bound:} For all pairwise commuting positive semidefinite operators $A_0, \dots, A_{d-1}, S \in \Op(\iota)$,
+  \item \textbf{Commuting-block lower bound and comparison with $2 - 2/\sqrt{d}$:} For all pairwise commuting positive semidefinite operators $A_0, \dots, A_{d-1}, S \in \Op(\iota)$,
   \begin{multline}\label{eq:general-d-ineq}
     (2k + 1)\sum_{i=0}^{d-1} \|A_i - S\|_1 + 2\sum_{0 \le i \neq j < d} \|\sqrt{A_i}\sqrt{A_j}\|_1 \\
     \ge (2k - 1)\sum_{i=0}^{d-1} \tr A_i + \Big((2k + 1)d - 2k(k + 1)\Big)\tr S.
   \end{multline}
-  Consequently, for every $\rho \in \mathcal{Z}_{\mathrm{cert}}(A:B)$ and every protocol whose per-transcript blocks $(\tau_{t,00}, \dots, \tau_{t,d-1,d-1}, \sigma_t)$ commute for each $t$, one has $\mathcal{E}_d(W; X, Y, \sigma) \ge \gamma_*(d)$.
+  Consequently, for every $\rho \in \mathcal{Z}_{\mathrm{cert}}(A:B)$ and every protocol whose per-transcript blocks $(\tau_{t,00}, \dots, \tau_{t,d-1,d-1}, \sigma_t)$ commute for each $t$, one has $\mathcal{E}_d(W; X, Y, \sigma) \ge \gamma_*(d)$. Because $d(2k + 1)^2 - \big(d + k(k + 1)\big)^2 = (d - k^2)\big((k + 1)^2 - d\big)$, when $d = k^2$ is a perfect square, $\gamma_*(d) = 2 - \frac{2}{k} = 2 - \frac{2}{\sqrt{d}}$, so $\mathcal{E}_d \ge \gamma_*(d)$ already holds unconditionally there without the commuting assumption by~\cite{Gao26,BHPTW26}; the new general-$d$ ($d \ge 3$) claims are the strict commuting improvement $\mathcal{E}_d \ge \gamma_*(d) > 2 - 2/\sqrt{d}$ and the matching two-transcript protocol value $\gamma_*(d)$ for non-square $d$.
 \end{enumerate}
 \end{theorem}
 
@@ -264,8 +266,8 @@ If $s = 0$, the difference is $2\sum_i a_i + 2\sum_{i \neq j}\sqrt{a_i a_j} \ge 
 is concave in each coordinate $x_i \in [0, 1]$ individually (as the sum of $-4k x_i$ and a nonnegative multiple of $\sqrt{x_i}$), hence attains its minimum over $[0, 1]^d$ at a vertex $x \in \{0, 1\}^d$. At any vertex of Hamming weight $m = \sum_i x_i \in \{0, \dots, d\}$, $G(x) = 2k(k + 1) - 4k m + 2m(m - 1) = 2(m - k)(m - k - 1) \ge 0$ because $m$ and $k$ are integers. Coupling~\eqref{eq:general-d-ineq} with $A_i = \tau_{t,ii}$, $S = \frac{1}{d}\sigma_t$, and $\|\sqrt{\tau_{t,ii}}\sqrt{\tau_{t,jj}}\|_1 \le \frac{1}{2}(p_{t,ij} + p_{t,ji})$ yields $(2k + 1)\mathcal{E}_d \ge (2k - 1) + (2k + 1) - \frac{2k(k + 1)}{d}$, i.e., $\mathcal{E}_d \ge \gamma_*(d)$.
 \end{proof}
 
-\begin{conjecture}[Non-commuting general-$d$ trace-norm inequality for $d \ge 3$]\label{conj:noncomm}
-We conjecture that~\eqref{eq:general-d-ineq} holds for arbitrary non-commuting positive semidefinite tuples $(A_0, \dots, A_{d-1}, S)$ for all $d \ge 3$ (having proved $d = 2$ unconditionally in Lemma~\ref{lem:three-op}(2) and verified $5{,}000$ random non-commuting trials with zero violations). Notably, for $d \ge 3$, $\|\sqrt{A_i}\sqrt{A_j}\|_1$ cannot be weakened to $\tr(\sqrt{A_i}\sqrt{A_j})$: on $\C^2$ at $d = 3$ ($k = 1$), $S = I_2$ ($\mathrm{RHS} = 13$) and the trine projectors $A_m = \ketbra{\psi_m}{\psi_m}$ with $\ket{\psi_m} = (\cos\frac{m\pi}{3}, \sin\frac{m\pi}{3})^\top$ ($m \in \{0, 1, 2\}$) satisfy $3\sum_i \|A_i - S\|_1 + 2\sum_{i \neq j}\|\sqrt{A_i}\sqrt{A_j}\|_1 = 9 + 6 = 15 > 13$, whereas replacing $\|\sqrt{A_i}\sqrt{A_j}\|_1 = \frac{1}{2}$ by $\tr(\sqrt{A_i}\sqrt{A_j}) = \frac{1}{4}$ gives $9 + 3 = 12 < 13$.
+\begin{conjecture}[Non-commuting trace-norm inequality for non-square $d \ge 3$]\label{conj:noncomm}
+When $d = k^2$ is a perfect square, $\gamma_*(d) = 2 - 2/\sqrt{d}$, so the unconditional (non-commuting) lower bound $\mathcal{E}_d \ge \gamma_*(d)$ on $\mathcal{Z}_{\mathrm{cert}}$ already holds without any commuting assumption by~\cite{Gao26,BHPTW26} (and holds for $d = 2$ by Lemma~\ref{lem:three-op}(2) and Theorem~\ref{thm:bit-floor}(1)). Whether $\mathcal{E}_d \ge \gamma_*(d) > 2 - 2/\sqrt{d}$ holds without commuting assumptions therefore remains open specifically for \emph{non-square} $d \ge 3$, where we conjecture that~\eqref{eq:general-d-ineq} holds for arbitrary non-commuting positive semidefinite tuples $(A_0, \dots, A_{d-1}, S)$ (verified across $5{,}000$ random non-commuting trials with zero violations). Notably, for $d \ge 3$, $\|\sqrt{A_i}\sqrt{A_j}\|_1$ cannot be weakened to $\tr(\sqrt{A_i}\sqrt{A_j})$: on $\C^2$ at $d = 3$ ($k = 1$), $S = I_2$ ($\mathrm{RHS} = 13$) and the trine projectors $A_m = \ketbra{\psi_m}{\psi_m}$ with $\ket{\psi_m} = (\cos\frac{m\pi}{3}, \sin\frac{m\pi}{3})^\top$ ($m \in \{0, 1, 2\}$) satisfy $3\sum_i \|A_i - S\|_1 + 2\sum_{i \neq j}\|\sqrt{A_i}\sqrt{A_j}\|_1 = 9 + 6 = 15 > 13$, whereas replacing $\|\sqrt{A_i}\sqrt{A_j}\|_1 = \frac{1}{2}$ by $\tr(\sqrt{A_i}\sqrt{A_j}) = \frac{1}{4}$ gives $9 + 3 = 12 < 13$.
 \end{conjecture}
 
 \section{Explicit Rational NPT Zero-Key Family in Local Dimension Ten}
@@ -325,7 +327,7 @@ $\mathcal{H}_1^+$ ($\Pi_+$) & $J_8 + Q_8$ & $d_1 = \frac{389873}{304220},\ v_1 =
 $\mathcal{H}_1^-$ ($\Pi_-$) & $J_8 + Q_8$ & $d_1 = \frac{4020479}{3754944},\ v_1 = (1, -\frac{2614988}{4020479}, \frac{8000596}{4020479})$; \ $d_2 = \frac{3063371563}{52419005202},\ v_2 = (0, 1, \frac{23364732665}{3063371563})$; \ $d_3 = \frac{25288190086}{3063371563},\ v_3 = (0, 0, 1)$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact rational Sum-of-Squares weights and vectors for~\eqref{eq:sos-split}, with $L_{\varepsilon,\mp,r} := (\sum_{i=0}^2 (v_r)_i T_i)\Pi_\varepsilon$, $B_{-,3} := (\frac{7865}{2173}I - \frac{8850}{2173}F_{13} - \frac{11573}{4346}F_{14})P_{\mathrm{std}}$, and $B_{+,3} := (\frac{13865}{2173}I - \frac{4188}{2173}F_{13} + \frac{11573}{4346}F_{14})P_{\mathrm{std}}$.}
+\caption{Exact rational Sum-of-Squares weights and vectors for~\eqref{eq:sos-split}. Here each outer-product factor is $L_{\varepsilon,\mp,r} := \allowbreak (\sum_{i=0}^2 (v_r)_i T_i)\Pi_\varepsilon$, with $B_{-,3} := (\frac{7865}{2173}I - \allowbreak \frac{8850}{2173}F_{13} - \allowbreak \frac{11573}{4346}F_{14})P_{\mathrm{std}}$ and $B_{+,3} := (\frac{13865}{2173}I - \allowbreak \frac{4188}{2173}F_{13} + \allowbreak \frac{11573}{4346}F_{14})P_{\mathrm{std}}$.}
 \label{tab:sos}
 \end{table}
 
@@ -341,7 +343,7 @@ All results are accompanied by two independent, self-contained verification arti
   \item \textbf{Pure Python~3 standard-library exact rational verifier (\texttt{verify\_pc264.py}):} Executes under \texttt{python3 -I -B} using only \texttt{fractions}, \texttt{math}, \texttt{random}, and \texttt{sys}, checking all $100 \times 100$ spectral/NPT properties of $\rho_*$ and $\tau_\lambda$, exact $\mathrm{LDL}^\top$ positivity of $(K_A, K_B, Q)$ alongside negative controls ($Q = J$ and $Q = N$), zero-slack two-transcript achievability of $\gamma_*(d)$ for $2 \le d \le 25$, and $5{,}000$ non-commuting complex PSD operator tests.
 \end{enumerate}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 
 \bibitem{OpenAI26}
 OpenAI,
@@ -353,10 +355,15 @@ I.~Faisal,
 \emph{Bound Entanglement with Negative Partial Transpose Exists in Every Local Dimension at Least Three},
 arXiv:2611.34921v2 (2026).
 
+\bibitem{Gao26}
+L.~Gao,
+\emph{NPT Werner States with Zero Distillable Key: A Sharp Privacy-Test Bound},
+Zenodo preprint (29 November 2026), doi:10.5281/zenodo.24663540.
+
 \bibitem{BHPTW26}
 V.~Blakaj, K.~Horodecki, S.~Poszwa, T.~Theurer, and M.~Winczewski,
 \emph{NPT states with zero distillable secret key and the relative entropy of secrecy},
-arXiv:2611.37775 (2026).
+arXiv:2611.37775v2 (21 December 2026).
 
 \bibitem{HHHO05}
 K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim,
