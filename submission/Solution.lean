@@ -129,14 +129,17 @@ def inSub8 (p : Fin 10 × Fin 10) : Prop :=
 
 instance : DecidablePred inSub8 := fun p => inferInstanceAs (Decidable (p.1.val < 8 ∧ p.2.val < 8))
 
-/-- Unnormalized `d = 8` NPT Werner operator `47 I₈ - 6 SWAP₈` embedded in `Fin 10 × Fin 10`. -/
+/-- Unnormalized `d = 8` NPT Werner operator `47 I₈ - 6 SWAP₈` (Faisal, `arXiv:2611.34921v2`,
+Theorem 2(b) and Section VI) embedded in `Fin 10 × Fin 10`. -/
 def rawWerner8in10 : Operator (Fin 10 × Fin 10) :=
   Matrix.of fun p q =>
     if inSub8 p ∧ inSub8 q then
       (if p = q then (47 : ℂ) else 0) - (if p.1 = q.2 ∧ p.2 = q.1 then (6 : ℂ) else 0)
     else 0
 
-/-- Normalized density operator `ρ_* = (47 I₈ - 6 SWAP₈) / 2960` on `ℂ¹⁰ ⊗ ℂ¹⁰`. -/
+/-- Normalized density operator `ρ_* = (47 I₈ - 6 SWAP₈) / 2960` (Faisal, `arXiv:2611.34921v2`,
+Theorem 2(b) and Section VI, whose zero distillable secret key and `1/2` finite-transcript floor
+were established in Proposition 6 there) embedded on `ℂ¹⁰ ⊗ ℂ¹⁰`. -/
 noncomputable def rhoStar : Operator (Fin 10 × Fin 10) :=
   ((1 : ℂ) / 2960) • rawWerner8in10
 
@@ -2317,7 +2320,8 @@ private lemma crossed_coherence_regularized_step {α : Type*} [Fintype α] [Deci
     le_trans (hH01e.posSemidef.re_dotProduct_nonneg u) hH01e_u
   exact le_trans hswap (mul_le_mul hH01e_u hH10e_u h10_nn h01_rhs_nn)
 
-/-- **Sharp `n`-Copy Crossed-Coherence Theorem** (`Theorem 3.1` of Blakaj et al. 2026):
+/-- **Sharp `n`-Copy Crossed-Coherence Theorem** (Faisal, `arXiv:2611.34921v2`; Blakaj et al.,
+`arXiv:2611.37775`, Theorem 3.1):
 Given a 1-copy certified representation `(KA, KB, Q)` of `c • ρ` (`c > 0`, `ρ ≥ 0`, `ρᵀ = ρ`),
 for every `n : ℕ` and all positive semidefinite `X₀, X₁` and `Y₀, Y₁` on `CopyBasis n Out`,
 `‖√(X₀ ⊗ Y₀) ρ^{⊗ n} √(X₁ ⊗ Y₁)‖₁ ≤ √(Re(tr(ρ^{⊗ n}(X₀ ⊗ Y₁))) · Re(tr(ρ^{⊗ n}(X₁ ⊗ Y₀))))`. -/
@@ -2668,7 +2672,7 @@ end PC000264Proof
 
 namespace PC000264Proof
 
-/-! ## Section 5: Explicit `Fin 8 → Fin 10` Rational SOS Certificate and Main Theorem -/
+/-! ## Section 5: Explicit Rational SOS Presentation of Faisal's `Fin 8` Certificate (`arXiv:2611.34921v2`, Theorem 2(b) and Section VI) Pushed Forward to `Fin 10` -/
 
 abbrev W2 := Fin 8 × Fin 8
 abbrev W4 := (Fin 8 × Fin 8) × (Fin 8 × Fin 8)
@@ -2915,6 +2919,9 @@ private lemma s3_four_term_sos_posSemidef
     ((Matrix.posSemidef_self_mul_conjTranspose _).smul hc4)
 
 def sVecJ : Fin 6 → ℝ := vec6 5 (-3) 0 0 0 0
+/-- Rational `S₃` coefficients `(2331/2173, 11573/4346, -3000/2173)` of the one-copy certificate `Q₈`
+from Faisal, `arXiv:2611.34921v2`, Section VI (decomposed below into explicit 4-term `ℂ[S₃]`
+Sums of Squares and `3 × 3` rational `LDLᵀ` outer products for direct Lean kernel verification). -/
 noncomputable def sVecQ : Fin 6 → ℝ :=
   vec6 0 (2331 / 2173) (11573 / 4346) 0 (-3000 / 2173) (-3000 / 2173)
 noncomputable def sVecSub : Fin 6 → ℝ := fun k => sVecJ k - sVecQ k
